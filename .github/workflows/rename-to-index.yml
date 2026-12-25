@@ -1,0 +1,16 @@
+name: Rename to index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git mv freshhomes-group-website.html index.html
+          git rm .github/workflows/rename-to-index.yml
+          git commit -m "Rename website to index.html"
+          git push
