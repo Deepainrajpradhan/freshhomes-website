@@ -1666,6 +1666,199 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
   <p style="color:var(--slate,#4A5568);margin-top:30px;max-width:860px">Gift certificate terms: every clean is confirmed in writing before we start. The certificate value is applied to the confirmed clean; any remaining balance stays on the certificate. Certificates are valid for 3 years from purchase, with no expiry fees. Booking is subject to service area and availability.</p>
  </div>
 </section>
+<!-- FreshHomes Australia — Quote Calculator section. Self-contained: scoped CSS + JS, no dependencies.
+     Insert before the Booking section. Prices: Regular $199-$250 inc GST (guide by size/frequency),
+     First Clean $165 inc GST, Deep $385-$495 inc GST, Premium Regular $299-$499 inc GST,
+     Premium Deep $499-$699 inc GST. Extras and small office are quote-first. Gift certificates show no price.
+     Final price always confirmed in writing before booking. WhatsApp: wa.me/61468988847 (no visible number). -->
+<section class="fhqc" id="quote-calculator" aria-labelledby="fhqc-title">
+<style>
+.fhqc{background:linear-gradient(180deg,#F7F2E7 0%,#fff 100%);padding:84px 0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#002154}
+.fhqc *{box-sizing:border-box}
+.fhqc-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.fhqc-eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:800;color:#147A52;margin:0 0 12px}
+.fhqc h2{font-family:Montserrat,Inter,system-ui,sans-serif;font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:0 0 14px;color:#002154}
+.fhqc h2 .fhqc-it{font-style:italic;color:#147A52}
+.fhqc-lead{font-size:17px;line-height:1.65;color:#4A5568;max-width:760px;margin:0 0 34px}
+.fhqc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.fhqc-card{background:#fff;border:1px solid #D7E0E6;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(0,33,84,.08)}
+.fhqc-label{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#002154;margin:22px 0 10px}
+.fhqc-label:first-child{margin-top:0}
+.fhqc-pills{display:flex;flex-wrap:wrap;gap:9px}
+.fhqc-pill{appearance:none;border:1.5px solid #D7E0E6;background:#fff;color:#002154;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:all .15s}
+.fhqc-pill:hover{border-color:#147A52}
+.fhqc-pill[aria-pressed="true"]{background:#002154;border-color:#002154;color:#fff}
+.fhqc-pill:focus-visible,.fhqc-check input:focus-visible,.fhqc-btn:focus-visible{outline:3px solid #D2A94E;outline-offset:2px}
+.fhqc-extras{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fhqc-check{display:flex;gap:10px;align-items:center;border:1px solid #D7E0E6;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.fhqc-check input{width:18px;height:18px;accent-color:#147A52;flex:none}
+.fhqc-check small{display:block;font-weight:500;color:#4A5568;font-size:12.5px}
+.fhqc-result{background:#002154;color:#fff;border-radius:18px;padding:30px;position:sticky;top:20px;box-shadow:0 16px 40px rgba(0,33,84,.25)}
+.fhqc-result .fhqc-rlabel{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800;color:#D2A94E;margin:0 0 8px}
+.fhqc-amt{font-family:Montserrat,Inter,sans-serif;font-size:clamp(34px,4.6vw,48px);font-weight:800;line-height:1.1;margin:0}
+.fhqc-rnote{color:#DCEBEA;line-height:1.65;font-size:15px;margin:14px 0 0}
+.fhqc-rlist{margin:16px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.22);color:#DCEBEA;font-size:14.5px;line-height:1.7}
+.fhqc-rlist strong{color:#fff}
+.fhqc-btn{display:inline-block;background:#147A52;color:#fff;font-weight:800;font-size:16px;padding:15px 30px;border-radius:999px;text-decoration:none;margin-top:22px;text-align:center}
+.fhqc-btn:hover{background:#35A06C}
+.fhqc-fine{font-size:13px;line-height:1.65;color:#4A5568;margin:20px 0 0;max-width:900px}
+.fhqc-hidden{display:none!important}
+@media(max-width:900px){.fhqc-grid{grid-template-columns:1fr}.fhqc-result{position:static}.fhqc{padding:60px 0}}
+@media(max-width:520px){.fhqc-extras{grid-template-columns:1fr}.fhqc-card,.fhqc-result{padding:22px}.fhqc-btn{display:block}}
+</style>
+<div class="fhqc-wrap">
+  <p class="fhqc-eyebrow">Instant quote guide</p>
+  <h2 id="fhqc-title">See your guide price, <span class="fhqc-it">then we confirm it in writing.</span></h2>
+  <p class="fhqc-lead">Answer a few quick questions for an indicative price including GST. No payment at booking, no surprises on the day — your final price is confirmed in writing before we start.</p>
+  <div class="fhqc-grid">
+    <div class="fhqc-card">
+      <p class="fhqc-label" id="fhqc-service-label">What would you like?</p>
+      <div class="fhqc-pills" role="group" aria-labelledby="fhqc-service-label" data-fhqc="service">
+        <button type="button" class="fhqc-pill" data-value="regular" aria-pressed="true">Regular cleaning</button>
+        <button type="button" class="fhqc-pill" data-value="first" aria-pressed="false">First clean</button>
+        <button type="button" class="fhqc-pill" data-value="deep" aria-pressed="false">Deep cleaning</button>
+        <button type="button" class="fhqc-pill" data-value="premium-regular" aria-pressed="false">Premium regular</button>
+        <button type="button" class="fhqc-pill" data-value="premium-deep" aria-pressed="false">Premium deep</button>
+        <button type="button" class="fhqc-pill" data-value="office" aria-pressed="false">Small office</button>
+        <button type="button" class="fhqc-pill" data-value="gift" aria-pressed="false">Gift certificate</button>
+      </div>
+
+      <div id="fhqc-home-fields">
+        <p class="fhqc-label" id="fhqc-beds-label">Bedrooms</p>
+        <div class="fhqc-pills" role="group" aria-labelledby="fhqc-beds-label" data-fhqc="beds">
+          <button type="button" class="fhqc-pill" data-value="1" aria-pressed="false">1</button>
+          <button type="button" class="fhqc-pill" data-value="2" aria-pressed="false">2</button>
+          <button type="button" class="fhqc-pill" data-value="3" aria-pressed="true">3</button>
+          <button type="button" class="fhqc-pill" data-value="4" aria-pressed="false">4</button>
+          <button type="button" class="fhqc-pill" data-value="5" aria-pressed="false">5+</button>
+        </div>
+        <p class="fhqc-label" id="fhqc-baths-label">Bathrooms</p>
+        <div class="fhqc-pills" role="group" aria-labelledby="fhqc-baths-label" data-fhqc="baths">
+          <button type="button" class="fhqc-pill" data-value="1" aria-pressed="true">1</button>
+          <button type="button" class="fhqc-pill" data-value="2" aria-pressed="false">2</button>
+          <button type="button" class="fhqc-pill" data-value="3" aria-pressed="false">3+</button>
+        </div>
+        <div id="fhqc-freq-field">
+          <p class="fhqc-label" id="fhqc-freq-label">How often?</p>
+          <div class="fhqc-pills" role="group" aria-labelledby="fhqc-freq-label" data-fhqc="freq">
+            <button type="button" class="fhqc-pill" data-value="weekly" aria-pressed="false">Weekly</button>
+            <button type="button" class="fhqc-pill" data-value="fortnightly" aria-pressed="true">Fortnightly</button>
+            <button type="button" class="fhqc-pill" data-value="monthly" aria-pressed="false">Monthly</button>
+          </div>
+        </div>
+        <p class="fhqc-label">Extras <span style="text-transform:none;letter-spacing:0;color:#4A5568;font-weight:600">(quoted first, confirmed before booking)</span></p>
+        <div class="fhqc-extras" id="fhqc-extras">
+          <label class="fhqc-check"><input type="checkbox" value="Inside oven"><span>Inside oven<small>Quote first</small></span></label>
+          <label class="fhqc-check"><input type="checkbox" value="Inside fridge"><span>Inside fridge<small>Quote first</small></span></label>
+          <label class="fhqc-check"><input type="checkbox" value="Internal windows"><span>Internal windows<small>Quote first</small></span></label>
+          <label class="fhqc-check"><input type="checkbox" value="Laundry / ironing"><span>Laundry / ironing<small>Quote first</small></span></label>
+          <label class="fhqc-check"><input type="checkbox" value="Carpet steam clean"><span>Carpet steam clean<small>Quote first</small></span></label>
+          <label class="fhqc-check"><input type="checkbox" value="Balcony / outdoor area"><span>Balcony / outdoor area<small>Quote first</small></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="fhqc-result" aria-live="polite">
+      <p class="fhqc-rlabel" id="fhqc-rlabel">Your guide price</p>
+      <p class="fhqc-amt" id="fhqc-amt">$220–$245</p>
+      <p class="fhqc-rnote" id="fhqc-note">Indicative regular clean, including GST. T&amp;Cs apply — final price confirmed in writing before booking.</p>
+      <div class="fhqc-rlist" id="fhqc-summary"></div>
+      <a class="fhqc-btn" id="fhqc-wa" href="https://wa.me/61468988847" target="_blank" rel="noopener">Send this to FreshHomes on WhatsApp</a>
+    </div>
+  </div>
+  <p class="fhqc-fine">Guide prices include GST and apply to standard homes in our Melbourne inner-north service area. Regular cleaning $199–$250 inc. GST* depending on home size, bathrooms, condition and frequency. Larger homes, extra bathrooms, heavy-condition cleans and extras are quoted separately before booking. Small office cleaning is quoted individually — never at the home rate. Gift certificates are arranged personally with no set price shown here. *T&amp;Cs apply. Insured and police checked.</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var WA="61468988847";
+  var state={service:"regular",beds:3,baths:1,freq:"fortnightly"};
+  var NAMES={"regular":"Regular cleaning","first":"First clean","deep":"Deep cleaning","premium-regular":"Premium regular cleaning","premium-deep":"Premium deep cleaning","office":"Small office cleaning","gift":"Gift certificate"};
+  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+  /* Guide ranges, all inc GST. Regular matches the published $199-$250 estimator. */
+  function quote(s){
+    var b=s.beds,ba=s.baths,lo,hi;
+    switch(s.service){
+      case "first": return {lo:165,hi:165,label:"First clean — 3 hours, new regular clients"};
+      case "deep":
+        lo=clamp(385+Math.max(0,b-2)*15+(ba-1)*15,385,460); hi=Math.min(495,lo+45);
+        return {lo:lo,hi:hi,label:"Deep cleaning guide (published range $385–$495 inc. GST)"};
+      case "premium-regular":
+        lo=clamp(299+(b-1)*25+(ba-1)*25,299,449); hi=Math.min(499,lo+60);
+        return {lo:lo,hi:hi,label:"Premium regular guide (published range $299–$499 inc. GST)"};
+      case "premium-deep":
+        lo=clamp(499+(b-1)*25+(ba-1)*25,499,639); hi=Math.min(699,lo+70);
+        return {lo:lo,hi:hi,label:"Premium deep guide (published range $499–$699 inc. GST)"};
+      case "office": return {lo:null,hi:null,label:"Small office cleaning is quoted individually"};
+      case "gift": return {lo:null,hi:null,label:"Gift certificates are arranged personally"};
+      default: /* regular */
+        lo=184+b*12+(ba-1)*12;
+        if(s.freq==="weekly")lo-=5;
+        if(s.freq==="monthly")lo+=10;
+        lo=clamp(lo,199,235); hi=Math.min(250,lo+25);
+        return {lo:lo,hi:hi,label:"Regular cleaning guide (published range $199–$250 inc. GST*)"};
+    }
+  }
+  function extras(){
+    var out=[],boxes=document.querySelectorAll("#fhqc-extras input:checked");
+    for(var i=0;i<boxes.length;i++)out.push(boxes[i].value);
+    return out;
+  }
+  function render(){
+    var q=quote(state),ex=extras();
+    var home=state.service!=="office"&&state.service!=="gift";
+    var recurring=state.service==="regular"||state.service==="premium-regular";
+    document.getElementById("fhqc-home-fields").classList.toggle("fhqc-hidden",!home);
+    document.getElementById("fhqc-freq-field").classList.toggle("fhqc-hidden",!recurring);
+    var amt=document.getElementById("fhqc-amt"),note=document.getElementById("fhqc-note"),
+        sum=document.getElementById("fhqc-summary"),wa=document.getElementById("fhqc-wa"),
+        rl=document.getElementById("fhqc-rlabel");
+    var lines=[],msg;
+    if(state.service==="office"){
+      rl.textContent="Quote first"; amt.textContent="Quoted for your office";
+      note.textContent="Small office cleaning is priced on quote only, based on size, layout and frequency — never at the home cleaning rate. Tell us about your office and we confirm the price in writing.";
+      lines.push("<strong>Service:</strong> Small office cleaning (quote only)");
+      msg="Hi FreshHomes Australia, I would like a quote for small office cleaning. Our office is in (suburb): ";
+    }else if(state.service==="gift"){
+      rl.textContent="A gift of peace"; amt.textContent="Arranged personally";
+      note.textContent="Tell us who it is for and your message, and we will help you make it personal and confirm the gift certificate in writing.";
+      lines.push("<strong>Service:</strong> Gift certificate");
+      msg="Hi FreshHomes Australia, I would like to gift a clean home to someone I love. Please help me arrange a gift certificate and confirm the details in writing.";
+    }else{
+      rl.textContent="Your guide price";
+      amt.textContent=q.lo===q.hi?("$"+q.lo):("$"+q.lo+"–$"+q.hi);
+      note.textContent=q.label+". Including GST. T&Cs apply — final price confirmed in writing before booking. No payment at booking.";
+      lines.push("<strong>Service:</strong> "+NAMES[state.service]);
+      lines.push("<strong>Home:</strong> "+state.beds+(state.beds===5?"+":"")+" bed / "+state.baths+(state.baths===3?"+":"")+" bath");
+      if(recurring)lines.push("<strong>Frequency:</strong> "+state.freq.charAt(0).toUpperCase()+state.freq.slice(1));
+      if(ex.length)lines.push("<strong>Extras to quote:</strong> "+ex.join(", ")+" (quote first)");
+      msg="Hi FreshHomes Australia, I used your quote calculator: "+NAMES[state.service]+", "+
+          state.beds+" bed / "+state.baths+" bath"+(recurring?(", "+state.freq):"")+
+          " (guide "+(q.lo===q.hi?("$"+q.lo):("$"+q.lo+"–$"+q.hi))+" inc GST)."+
+          (ex.length?(" Please also quote: "+ex.join(", ")+"."):"")+" My suburb is ";
+    }
+    sum.innerHTML=lines.join("<br>");
+    wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  }
+  var groups=document.querySelectorAll("[data-fhqc]");
+  Array.prototype.forEach.call(groups,function(g){
+    g.addEventListener("click",function(e){
+      var btn=e.target.closest?e.target.closest(".fhqc-pill"):null;
+      if(!btn||!g.contains(btn))return;
+      Array.prototype.forEach.call(g.querySelectorAll(".fhqc-pill"),function(p){p.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true");
+      var key=g.getAttribute("data-fhqc"),v=btn.getAttribute("data-value");
+      state[key]=(key==="beds"||key==="baths")?parseInt(v,10):v;
+      render();
+    });
+  });
+  document.getElementById("fhqc-extras").addEventListener("change",render);
+  render();
+})();
+</script>
+</section>
+<!-- /FreshHomes Quote Calculator -->
+
 <!-- BOOKING -->
 <section class="booking" id="booking">
   <div class="wrap">
