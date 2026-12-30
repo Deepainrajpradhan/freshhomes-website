@@ -1136,6 +1136,18 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
   .nav .book-now-btn,.nav .book-now-btn::before,.nav .book-now-btn::after{animation:none}
   .nav .book-now-btn:hover{transform:none}
 }
+
+.fh-review-strip{margin-top:22px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:18px;padding:20px 22px;box-shadow:0 14px 34px rgba(0,33,84,.10);display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.fh-review-strip .stars{color:var(--gold-dark);font-size:22px;letter-spacing:2px;white-space:nowrap}
+.fh-review-strip p{margin:0;color:var(--muted)} .fh-review-strip b{color:var(--ink)}
+.fh-referral{background:linear-gradient(135deg,var(--deep),var(--ink));color:#fff;padding:84px 0}
+.fh-referral h2{color:#fff}.fh-referral .lead{color:#dbe9e4}
+.fh-ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.fh-ref-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:26px}
+.fh-ref-card .num{color:var(--gold);font-weight:900;font-size:28px}.fh-ref-card h3{color:#fff;margin:10px 0}.fh-ref-card p{color:#dbe9e4;margin:0}
+.fh-suburb-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fh-suburb-links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;text-decoration:none}
+@media(max-width:900px){.fh-review-strip{grid-template-columns:1fr}.fh-ref-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1263,6 +1275,12 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
       <span><span class="tick">✓</span> Booking confirmation within 12 hours</span>
       <span><span class="tick">✓</span> Locally based in Heidelberg Heights</span>
     </div>
+
+    <div class="fh-review-strip" aria-label="Google reviews">
+      <div><div class="stars" aria-label="Five star Google reviews">★★★★★</div><b>Google reviews</b></div>
+      <p><b>&ldquo;Absolute lifesaver for busy households!&rdquo;</b> — Shi Min, Ivanhoe &nbsp;·&nbsp; <b>&ldquo;Meticulous, punctual, and genuine care.&rdquo;</b> — Lynn Ly, Rosanna</p>
+      <a class="btn btn-gold" href="https://share.google/8p30mtx2OkVPI8DLm" target="_blank" rel="noopener">Read on Google</a>
+    </div>
     <div class="simple-booking" aria-label="Simple booking">
       <div class="sb-intro">
         <div class="sb-top"><h2>Simple booking</h2><span class="sb-time">Takes less than 2 minutes</span></div>
@@ -1328,6 +1346,7 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
     <a href="#pricing" data-jump="pricing">Pricing</a>
     <a href="#inclusions" data-jump="inclusions">What&rsquo;s included</a>
     <a href="#reviews" data-jump="reviews">Reviews</a>
+    <a href="#referral" data-jump="referral">Refer a friend</a>
     <a href="#areas" data-jump="areas">Areas</a>
     <a href="#faq" data-jump="faq">FAQ</a>
     <a class="jumpnav-book" href="#booking" data-jump="booking">Request a quote</a>
@@ -1762,6 +1781,25 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
   </div>
 </section>
 
+
+<!-- REFERRAL -->
+<section class="fh-referral" id="referral">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--gold)">Your home, our heart</p>
+    <h2>Know someone who needs<br><span class="it">their weekends back?</span></h2>
+    <p class="lead" style="margin-top:18px;max-width:820px">The kindest compliment is introducing us to a neighbour, friend or family member. Send them our way, or gift them the feeling of walking into a calm, clean home. We will look after them with the same care we bring to yours — scope and final price confirmed in writing before anything is booked.</p>
+    <div class="fh-ref-grid">
+      <article class="fh-ref-card"><div class="num">01</div><h3>Introduce us</h3><p>Forward our WhatsApp link with a few words about your clean. A personal introduction means more than any advertisement.</p></article>
+      <article class="fh-ref-card"><div class="num">02</div><h3>Gift a calm week</h3><p>Choose a FreshHomes gift certificate for a new baby, a new home, or someone quietly doing it tough. Tell us who it is for and we will help make it personal.</p></article>
+      <article class="fh-ref-card"><div class="num">03</div><h3>We take it from there</h3><p>We confirm their suburb, scope and final price in writing first. No lock-in, no payment at booking, and the same 24-hour fix-it promise.</p></article>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
+      <a class="btn btn-gold" href="https://wa.me/61468988847?text=Hi%20FreshHomes%2C%20I%27d%20like%20to%20refer%20someone%20to%20you.%20Their%20name%20and%20suburb%20are%20" target="_blank" rel="noopener">Refer someone on WhatsApp</a>
+      <a class="btn btn-ghost" href="#gift-certificates">Gift a clean home</a>
+    </div>
+  </div>
+</section>
+
 <!-- OUR PROCESS (restored) -->
 <section class="process" id="our-process">
   <div class="wrap">
@@ -1820,6 +1858,10 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
       <h3>Not sure if we cover your exact area?<p>Our core area is Melbourne&rsquo;s inner north — the other 126 suburbs are scheduled or by arrangement, not core. Send us a quick message on WhatsApp with your suburb and property size, and we&rsquo;ll confirm honestly whether we can help.</p></h3>
       <a class="btn btn-wa" href="https://wa.me/61468988847?text=Hi%20FreshHomes%2C%20do%20you%20clean%20in%20my%20suburb%3F%20My%20suburb%20is%20" target="_blank" rel="noopener">Check my suburb</a>
       <a class="btn btn-outline" href="#/areas">View all service areas</a>
+    </div>
+
+    <div class="fh-suburb-links" aria-label="Suburb cleaning pages">
+      <a href="#/areas/heidelberg-heights">Heidelberg Heights</a><a href="#/areas/heidelberg">Heidelberg</a><a href="#/areas/rosanna">Rosanna</a><a href="#/areas/ivanhoe">Ivanhoe</a><a href="#/areas/preston">Preston</a><a href="#/areas/thornbury">Thornbury</a><a href="#/areas/northcote">Northcote</a><a href="#/areas/brunswick">Brunswick</a><a href="#/areas/reservoir">Reservoir</a><a href="#/areas/greensborough">Greensborough</a><a href="#/areas/alphington">Alphington</a><a href="#/areas/bundoora">Bundoora</a>
     </div>
     <p class="fine" style="margin-top:22px">Primary hub (19 suburbs): Heidelberg Heights, Heidelberg, Heidelberg West, Bellfield, Rosanna, Macleod, Viewbank, Ivanhoe, Ivanhoe East, Eaglemont, Preston, Thornbury, Fairfield, Bundoora, Kingsbury, Watsonia, Alphington, Yallambie and Lower Plenty. A further 24 suburbs are covered for scheduled cleans across greater north &amp; east, and 102 more — most within about 30 minutes off-peak — are considered by arrangement, subject to scope, timing and travel. <a href="#/areas">See the full list of 145 suburbs</a>.</p>
   </div>
@@ -2480,6 +2522,14 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
       <a class="mini-card" href="#/areas/ivanhoe"><h3>Ivanhoe, Ivanhoe East &amp; Eaglemont →</h3><p>A considered service for busy Ivanhoe-area households.</p></a>
       <a class="mini-card" href="#/areas/preston"><h3>Preston &amp; inner north →</h3><p>Regular home cleaning and deeper refreshes across the inner north.</p></a>
       <a class="mini-card" href="#/areas/bundoora"><h3>Bundoora &amp; north-east →</h3><p>Flexible cleaning for family homes, apartments and townhouses.</p></a>
+      <a class="mini-card" href="#/areas/heidelberg"><h3>Heidelberg &amp; Heidelberg West →</h3><p>Regular and deep cleaning close to our Heidelberg Heights hub.</p></a>
+      <a class="mini-card" href="#/areas/rosanna"><h3>Rosanna &amp; Macleod →</h3><p>Calm, dependable home care for Rosanna-area families.</p></a>
+      <a class="mini-card" href="#/areas/thornbury"><h3>Thornbury →</h3><p>Regular resets for terraces, apartments and family homes.</p></a>
+      <a class="mini-card" href="#/areas/northcote"><h3>Northcote →</h3><p>Thoughtful cleaning for busy inner-north households.</p></a>
+      <a class="mini-card" href="#/areas/brunswick"><h3>Brunswick →</h3><p>Scheduled regular and deep cleaning, confirmed in writing first.</p></a>
+      <a class="mini-card" href="#/areas/reservoir"><h3>Reservoir →</h3><p>Flexible weekly and fortnightly cleaning for family homes.</p></a>
+      <a class="mini-card" href="#/areas/greensborough"><h3>Greensborough →</h3><p>Scheduled home care across Greensborough and nearby suburbs.</p></a>
+      <a class="mini-card" href="#/areas/alphington"><h3>Alphington &amp; Fairfield →</h3><p>Considered regular cleaning in Alphington and Fairfield.</p></a>
     </div>
     <h2 style="margin-top:52px">Every suburb our <span class="it">checker recognises</span></h2>
     <p class="lead" style="margin-top:16px;max-width:860px">145 suburbs in total, in three honest tiers. Only the primary hub is our core area. Greater north &amp; east suburbs are covered for scheduled cleans. The by-arrangement suburbs — most within about 30 minutes of Heidelberg Heights off-peak, longer in peak traffic — are considered case by case, subject to scope, timing and travel, and confirmed before booking.</p>
@@ -2512,6 +2562,14 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
 <div class="page" data-route="/areas/ivanhoe"><div class="area-slot" data-area="ivanhoe"></div></div>
 <div class="page" data-route="/areas/preston"><div class="area-slot" data-area="preston"></div></div>
 <div class="page" data-route="/areas/bundoora"><div class="area-slot" data-area="bundoora"></div></div>
+<div class="page" data-route="/areas/heidelberg"><div class="area-slot" data-area="heidelberg"></div></div>
+<div class="page" data-route="/areas/rosanna"><div class="area-slot" data-area="rosanna"></div></div>
+<div class="page" data-route="/areas/thornbury"><div class="area-slot" data-area="thornbury"></div></div>
+<div class="page" data-route="/areas/northcote"><div class="area-slot" data-area="northcote"></div></div>
+<div class="page" data-route="/areas/brunswick"><div class="area-slot" data-area="brunswick"></div></div>
+<div class="page" data-route="/areas/reservoir"><div class="area-slot" data-area="reservoir"></div></div>
+<div class="page" data-route="/areas/greensborough"><div class="area-slot" data-area="greensborough"></div></div>
+<div class="page" data-route="/areas/alphington"><div class="area-slot" data-area="alphington"></div></div>
 
 <!-- ============ FAQ PAGE ============ -->
 <div class="page" data-route="/faq">
@@ -3095,6 +3153,14 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
   '/book-service':'Book a Service | FreshHomes Australia',
   '/regular-customer-booking':'Existing Customer Booking | FreshHomes Australia',
   '/areas':'Areas We Serve | FreshHomes Australia',
+  '/areas/heidelberg':'House Cleaning Heidelberg | FreshHomes Australia',
+  '/areas/rosanna':'House Cleaning Rosanna | FreshHomes Australia',
+  '/areas/thornbury':'House Cleaning Thornbury | FreshHomes Australia',
+  '/areas/northcote':'House Cleaning Northcote | FreshHomes Australia',
+  '/areas/brunswick':'House Cleaning Brunswick | FreshHomes Australia',
+  '/areas/reservoir':'House Cleaning Reservoir | FreshHomes Australia',
+  '/areas/greensborough':'House Cleaning Greensborough | FreshHomes Australia',
+  '/areas/alphington':'House Cleaning Alphington | FreshHomes Australia',
   '/faq':'FAQ | FreshHomes Australia',
   '/blog':'FreshHomes Blog | Melbourne Cleaning Tips, Prices & Local Advice',
   '/resources':'FreshHomes Resources | Practical Cleaning Guides for Melbourne Homes',
@@ -3142,7 +3208,16 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
       body:'FreshHomes provides regular home cleaning and deep cleaning across Bundoora and nearby north-eastern suburbs. We make it easier to keep your home feeling fresh, cared for and ready for everyday life, with a clear service process from the first message.',
       points:['Regular and deep home cleaning in Bundoora','Flexible service for family homes and apartments','Nearby coverage across Kingsbury and Watsonia','Simple WhatsApp communication from enquiry to booking'],
       near:'Kingsbury, Watsonia, Greensborough, Reservoir and Mill Park',
-      faq:[['Do you cover Kingsbury and Watsonia?','Yes. Kingsbury and Watsonia are nearby areas within our primary north-eastern service coverage.'],['Can you arrange a regular cleaning schedule?','Yes. We can discuss weekly, fortnightly or tailored recurring home care.'],['What should I include in my enquiry?','Include your suburb, property size, preferred service and any details that would help us understand your home.']]}
+      faq:[['Do you cover Kingsbury and Watsonia?','Yes. Kingsbury and Watsonia are nearby areas within our primary north-eastern service coverage.'],['Can you arrange a regular cleaning schedule?','Yes. We can discuss weekly, fortnightly or tailored recurring home care.'],['What should I include in my enquiry?','Include your suburb, property size, preferred service and any details that would help us understand your home.']]},
+    'heidelberg':{name:'Heidelberg',kicker:'Heidelberg · Heidelberg West · 3084',h:'Home cleaning in Heidelberg.',sub:'Regular and deep cleaning minutes from our Heidelberg Heights hub.',body:'Heidelberg and Heidelberg West sit at the heart of our primary service hub, so scheduling is flexible and response times are fast. We care for family homes, units and townhouses with a clear agreed scope and final price confirmed in writing before booking.',points:['Fast local response from Heidelberg Heights','Weekly, fortnightly or monthly rhythms','Regular resets and detailed deep cleans','Insured, police-checked, 24-hour fix-it promise'],near:'Heidelberg Heights, Ivanhoe, Rosanna, Bellfield and Eaglemont',faq:[['Do you clean in Heidelberg West?','Yes. Heidelberg West is in our primary hub. Send your suburb, bedrooms and bathrooms for a written quote.'],['Can I start with one clean?','Yes. New clients can ask about the current welcome offer, then continue only if you love the clean. No lock-in.']]},
+    'rosanna':{name:'Rosanna',kicker:'Rosanna · Macleod · Viewbank',h:'House cleaning in Rosanna.',sub:'Calm, dependable regular cleaning for Rosanna, Macleod and Viewbank homes.',body:'Rosanna families choose FreshHomes for a steady rhythm: kitchens and bathrooms properly reset, floors done throughout, and the small details noticed. Tell us what matters most in your home and we shape the scope around it.',points:['Fortnightly rhythm most families choose','Same cleaner where possible','Kitchens, bathrooms, floors and dusting reset','Final price confirmed in writing first'],near:'Macleod, Viewbank, Heidelberg, Ivanhoe and Watsonia',faq:[['Do you service Macleod and Viewbank?','Yes, both are in our primary hub alongside Rosanna.'],['What does regular cleaning include?','Kitchen, bathrooms and toilets, dusting and reset of living areas and bedrooms, floors throughout, and bins emptied. Extras are quoted first.']]},
+    'thornbury':{name:'Thornbury',kicker:'Melbourne’s inner north · 3071',h:'Regular cleaning in Thornbury.',sub:'Thoughtful home care for Thornbury terraces, apartments and family homes.',body:'Thornbury homes work hard: compact kitchens, busy entryways and living spaces that do double duty. Our regular clean resets the rooms you live in most, so weekends feel like yours again.',points:['Primary-hub coverage, flexible scheduling','Apartments, terraces and family homes','Deep cleans for seasonal resets','No payment at booking, no lock-in'],near:'Preston, Northcote, Fairfield, Alphington and Coburg',faq:[['Do you clean apartments in Thornbury?','Yes. Tell us bedrooms, bathrooms and access details and we will confirm scope and price in writing.'],['How often should I book?','Fortnightly suits most households. Weekly and monthly rhythms are also available.']]},
+    'northcote':{name:'Northcote',kicker:'Melbourne’s inner north · 3070',h:'House cleaning in Northcote.',sub:'Scheduled regular and deep cleaning for Northcote households.',body:'From period homes to modern apartments, Northcote clients book FreshHomes for careful, consistent cleaning and clear communication. We confirm availability, scope and final price before anything is booked.',points:['Scheduled cleans across Northcote','Regular, deep and one-off refreshes','Clear scope agreed before we start','WhatsApp updates, friendly local reply'],near:'Thornbury, Fairfield, Alphington, Clifton Hill and Fitzroy North',faq:[['Is Northcote in your core area?','Northcote is covered for scheduled cleans. Message us your suburb and home size and we will confirm honestly.'],['Can you do a deep clean first?','Yes. Many clients start deeper, then settle into a regular rhythm.']]},
+    'brunswick':{name:'Brunswick',kicker:'Melbourne’s inner north · 3056',h:'Home cleaning in Brunswick.',sub:'Scheduled regular cleaning and deep refreshes for Brunswick homes.',body:'Brunswick life is busy and homes are lived in. FreshHomes brings a calm, methodical reset to Brunswick houses and apartments, with every price confirmed in writing before booking.',points:['Scheduled regular and deep cleaning','Houses, apartments and townhouses','Insured and police-checked team','24-hour fix-it promise on agreed scope'],near:'Coburg, Northcote, Thornbury, Fitzroy North and Carlton',faq:[['Do you cover all of Brunswick?','We cover Brunswick for scheduled cleans, subject to timing and travel. Send your address area and home size to confirm.'],['What information do you need for a quote?','Suburb, bedrooms, bathrooms, preferred frequency and anything that needs extra care.']]},
+    'reservoir':{name:'Reservoir',kicker:'Melbourne’s north · 3073',h:'House cleaning in Reservoir.',sub:'Flexible weekly and fortnightly cleaning for Reservoir family homes.',body:'Reservoir homes often need a reliable rhythm more than a one-off blitz. We help families keep kitchens, bathrooms and floors under control week after week, with the same cleaner where possible.',points:['Scheduled weekly and fortnightly cleans','Family homes of all sizes','Deep cleans before events or seasons','Final price in writing, no hidden charges'],near:'Preston, Thornbury, Bundoora, Kingsbury and Thomastown',faq:[['Can I book fortnightly in Reservoir?','Yes, fortnightly is our most popular rhythm. We will confirm your day and final price in writing.'],['Do you bring products and equipment?','Yes, we bring our own products and equipment. Tell us about sensitivities or preferences first.']]},
+    'greensborough':{name:'Greensborough',kicker:'Melbourne’s north-east · 3088',h:'Home cleaning in Greensborough.',sub:'Scheduled regular and deep cleaning across Greensborough and nearby suburbs.',body:'Greensborough households book FreshHomes for dependable scheduled care: a proper reset of kitchens and bathrooms, floors throughout, and attention to the details that make home feel calm again.',points:['Scheduled cleans, confirmed in writing','Regular, deep and seasonal refreshes','Same cleaner where possible','No lock-in and no payment at booking'],near:'Watsonia, Briar Hill, Montmorency, Bundoora and Diamond Creek',faq:[['Do you service suburbs near Greensborough?','Yes. Watsonia is in our primary hub, and nearby suburbs are covered for scheduled cleans. Ask us to confirm yours.'],['How do I get a price?','Message us your suburb, bedrooms, bathrooms and preferred frequency. We reply with scope and final price in writing.']]},
+    'alphington':{name:'Alphington',kicker:'Alphington · Fairfield · 3078',h:'House cleaning in Alphington.',sub:'Considered regular cleaning for Alphington and Fairfield homes.',body:'Alphington and Fairfield are part of our primary inner-north hub. We care for family homes and apartments with clear communication, respectful cleaners and a finish you can feel when you walk in.',points:['Primary-hub coverage and fast response','Regular and deep cleaning options','Careful, respectful in-home service','Scope and final price agreed first'],near:'Fairfield, Ivanhoe, Thornbury, Northcote and Kew',faq:[['Do you clean in Fairfield too?','Yes. Fairfield and Alphington are both in our primary service hub.'],['Can I change my scope over time?','Yes. Tell us what to focus on each visit and we adjust the agreed scope with you.']]}
+
   };
   document.querySelectorAll('.area-slot').forEach(function(slot){
     var a=AREAS[slot.getAttribute('data-area')]; if(!a) return;
@@ -3731,7 +3806,7 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
 
   /* ---- router: hash routes matching the Manus site paths ---- */
   var LEGACY={'#top':'','#regular':'regular','#pricing':'pricing','#standard':'our-standard','#our-standard':'our-standard','#our-process':'our-process','#purpose':'purpose','#cleaning-day':'cleaning-day','#rhythm':'rhythm','#trust':'trust','#contact':'booking','#quick-check':'quick-check','#areas-we-serve':'areas','#booking':'booking',
-    '#faq':'faq','#first-clean':'first-clean','#inclusions':'inclusions','#why':'our-standard','#reviews':'reviews','#areas':'areas'};
+    '#faq':'faq','#first-clean':'first-clean','#inclusions':'inclusions','#why':'our-standard','#reviews':'reviews','#referral':'referral','#gift-certificates':'gift-certificates','#areas':'areas'};
   /* A booking arrival counts as direct when the head check flagged it, when it is
      the very first route, or when the fragment arrives before the visitor has
      touched anything (the share viewer can inject it after load). Tapping the
