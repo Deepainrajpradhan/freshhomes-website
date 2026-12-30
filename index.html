@@ -1254,6 +1254,15 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
       </div>
     </div>
     <div class="float-badge hero-badge offer-live"><span class="fb-amt">$150</span><span>Welcome Refresh<small>New clients · + GST*</small></span></div>
+    <div class="trust-row">
+      <span><span class="tick">✓</span> Insured &amp; police-checked</span>
+      <span><span class="tick">✓</span> Same cleaner where possible</span>
+      <span><span class="tick">✓</span> Final price confirmed in writing — no hidden charges</span>
+      <span><span class="tick">✓</span> 24-hour fix-it promise</span>
+      <span><span class="tick">✓</span> No payment at booking</span>
+      <span><span class="tick">✓</span> Booking confirmation within 12 hours</span>
+      <span><span class="tick">✓</span> Locally based in Heidelberg Heights</span>
+    </div>
     <div class="simple-booking" aria-label="Simple booking">
       <div class="sb-intro">
         <div class="sb-top"><h2>Simple booking</h2><span class="sb-time">Takes less than 2 minutes</span></div>
@@ -1270,15 +1279,6 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
         <a class="btn btn-outline" href="#/book-service?service=deep">Deep cleaning</a>
         <a class="btn btn-gold" href="#/book-service">Book a cleaning</a>
       </div>
-    </div>
-    <div class="trust-row">
-      <span><span class="tick">✓</span> Insured &amp; police-checked</span>
-      <span><span class="tick">✓</span> Same cleaner where possible</span>
-      <span><span class="tick">✓</span> Final price confirmed in writing — no hidden charges</span>
-      <span><span class="tick">✓</span> 24-hour fix-it promise</span>
-      <span><span class="tick">✓</span> No payment at booking</span>
-      <span><span class="tick">✓</span> Booking confirmation within 12 hours</span>
-      <span><span class="tick">✓</span> Locally based in Heidelberg Heights</span>
     </div>
   </div>
 </div>
@@ -1482,7 +1482,7 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
     <p class="eyebrow">Clear pricing for everyday care</p>
     <h2>One clear price, <span class="it">confirmed before we start.</span></h2>
     <p class="lead">Regular cleaning prices include GST; the Welcome Refresh is $150 + GST. Your final price depends on home size, bathrooms and condition — and it is confirmed in writing before booking, so there are no surprises on the day.</p>
-    <div class="price-grid" style="grid-template-columns:1fr;max-width:820px;margin-left:auto;margin-right:auto">
+    <div class="price-grid price-grid-polished">
       <div class="card">
         <h3>Price guide</h3>
         <table>
@@ -1496,7 +1496,18 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
         </table>
         <p class="fine">*T&amp;Cs apply: regular cleaning $199–$250 including GST for standard homes in our service area. Your final price within this range depends on home size, bathrooms, condition and frequency, and is confirmed in writing before booking. Larger homes, extra bathrooms, heavy-condition cleans and extras are quoted separately before booking. Weekly, fortnightly and monthly rhythms available. No payment at booking — invoice issued after your clean.</p>
       </div>
-      
+      <aside class="card price-side" aria-label="Why FreshHomes pricing is clear">
+        <h3>Clear before we start</h3>
+        <ul class="tick-list">
+          <li>Final price confirmed in writing before booking</li>
+          <li>No payment at booking — invoice after your clean</li>
+          <li>Insured &amp; police-checked local team</li>
+          <li>Same cleaner where possible</li>
+          <li>24-hour fix-it promise on agreed scope</li>
+        </ul>
+        <p class="fine">Tell us your suburb, bedrooms and bathrooms and we will confirm your exact price — no surprises on the day.</p>
+        <a class="btn btn-wa" href="https://wa.me/61468988847?text=Hi%20FreshHomes%2C%20I%27d%20like%20a%20cleaning%20quote.%20My%20suburb%20is%20" target="_blank" rel="noopener">WhatsApp us for my price</a>
+      </aside>
     </div>
   </div>
 </section>
@@ -2060,6 +2071,14 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
 .fhqc-hidden{display:none!important}
 @media(max-width:900px){.fhqc-grid{grid-template-columns:1fr}.fhqc-result{position:static}.fhqc{padding:60px 0}}
 @media(max-width:520px){.fhqc-extras{grid-template-columns:1fr}.fhqc-card,.fhqc-result{padding:22px}.fhqc-btn{display:block}}
+
+/* polish 2026-12-30: pricing balance, trust higher, sticky WhatsApp */
+.trust-row{margin-top:28px;padding:18px 0 20px}
+.price-grid-polished{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:22px;align-items:stretch}
+.price-side{display:flex;flex-direction:column;gap:14px}
+.price-side .btn{margin-top:auto;justify-content:center;text-align:center}
+@media(max-width:900px){.price-grid-polished{grid-template-columns:1fr}.sticky-cta{display:flex}body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:640px){.trust-row{gap:10px 18px;font-size:14px;margin-top:22px}.sticky-cta .btn{min-height:52px}}
 </style>
 <div class="fhqc-wrap">
   <p class="fhqc-eyebrow">Instant quote guide</p>
@@ -2759,7 +2778,7 @@ button.btn:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
   </div>
 </footer>
 
-<div class="sticky-cta">
+<div class="sticky-cta" role="navigation" aria-label="Quick contact">
   <a class="btn btn-wa" href="https://wa.me/61468988847?text=Hi%20FreshHomes%2C%20I%27d%20like%20a%20cleaning%20quote." target="_blank" rel="noopener">WhatsApp us</a>
   <a class="btn btn-gold" href="#/book-service">Book a clean</a>
 </div>
